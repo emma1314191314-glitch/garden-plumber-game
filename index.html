@@ -32,6 +32,7 @@
 .watering-sequence .landing-drop,.watering-sequence .growth-spark{left:68%}
 .garden-bug{left:68%;bottom:26%;width:78px;max-width:40%}.garden-bug.defeated{animation:bug-fall-belly 1.15s ease-in .65s both}@keyframes bug-fall-belly{0%{transform:translate(0,0) rotate(0);opacity:1}35%{transform:translate(5px,-8px) rotate(85deg);opacity:1}80%{transform:translate(8px,var(--bug-fall,60px)) rotate(180deg);opacity:1}100%{transform:translate(8px,var(--bug-fall,60px)) rotate(180deg);opacity:1}}@media(prefers-reduced-motion:reduce){.garden-bug.defeated{animation:none;transform:translateY(var(--bug-fall,45px)) rotate(180deg);opacity:1}}
 .fertilizer-day .source{color:#7a6c29}.fertilizer-day:not(.pest-level) .tile.wet,.fertilizer-pouring .tile.wet{background:#e0dfb8;border-color:#a9a465}.fertilizer-pouring .tile.wet path:last-of-type{stroke:#b2a258}.fertilizer-pouring .tile.wet circle{fill:#b2a258}.fertilizer-effect .landing-drop{filter:sepia(1) saturate(2)}.fertilizer-glow>.painted-plant{animation:fertilizer-three 0.8s ease-in-out 1!important;transform-origin:50% 90%}.flower-complete>.painted-plant{animation:fertilizer-three 0.8s ease-in-out 3!important;transform-origin:50% 90%}@keyframes fertilizer-three{0%,100%{filter:saturate(1.05) brightness(1);transform:scale(1)}50%{filter:saturate(1.5) brightness(1.6) drop-shadow(0 0 12px #ffe19a);transform:scale(1.035)}}@media(prefers-reduced-motion:reduce){.fertilizer-glow>.painted-plant,.flower-complete>.painted-plant{animation:none!important;outline:2px solid #c9b365;border-radius:10px}}
+.scene-coins{position:absolute;z-index:5;top:7%;left:3%;display:flex;align-items:baseline;gap:7px;min-width:112px;padding:8px 12px;border:1px solid #b6a563;background:#f8f3dce8;border-radius:999px;box-shadow:0 5px 15px #58724b2b;color:#6e5a27;pointer-events:none}.scene-coins span{font-size:11px;letter-spacing:.08em;color:#796b3e}.scene-coins strong{font-size:22px;line-height:1;font-variant-numeric:tabular-nums;color:#755b22}.scene-coins.rolling strong{animation:coin-number-pulse .4s ease-in-out infinite alternate}@keyframes coin-number-pulse{to{transform:translateY(-1px);color:#a2761d}}@media(max-width:500px){.scene-coins{top:5%;left:2%;min-width:98px;padding:6px 9px;gap:5px}.scene-coins span{font-size:10px}.scene-coins strong{font-size:18px}}
 </style>
 <header>
 <div class="brand">花園水管師</div>
@@ -78,13 +79,9 @@
 <button id="collection">花譜 1 / 11</button>
 </div>
 </div>
-<details class="growth-guide">
-<summary>查看種子到盛開的九個階段</summary>
-<div id="growthGuideArt">
-</div>
-</details>
 <p id="growthNotice" class="growth-notice" role="status" aria-live="polite">
 </p>
+<div id="growthGuideArt" hidden></div>
 <div class="jump">
 <label for="jump">前往關卡</label> <input id="jump" type="number" min="1" max="99" value="1">
 <button id="go">前往</button>
@@ -114,11 +111,7 @@
 </span>
 </div>
 </div>
-<div class="waypoints" id="waypoints">
-<span>① 第一泉眼</span>
-<span>② 第二泉眼</span>
-<span>③ 第三泉眼</span>
-</div>
+<div id="waypoints" hidden></div>
 <div class="board">
 <div class="source">月泉<br>↓</div>
 <div id="grid" class="grid" aria-label="水路棋盤">
@@ -192,5 +185,63 @@
 <script src="i18n.js">
 </script>
 <script src="pwa.js">
+</script>
+<script>
+(()=>{
+  let shownCoins=null,rollingFrame=0;
+  const coinValue=()=>Number((document.querySelector('#coins')?.textContent||'0').replace(/[^0-9]/g,''))||0;
+  const nightTitle=()=>{
+    const title=document.querySelector('#level'),jump=document.querySelector('#jump');
+    if(!title||!jump)return;
+    const level=Number(jump.value);
+    if(!Number.isInteger(level))return;
+    const next=title.textContent.replace(/^第\s*\d+\s*夜/,'第 '+String((level-1)%9+1).padStart(2,'0')+' 夜');
+    if(title.textContent!==next)title.textContent=next;
+  };
+  const showCoins=()=>{
+    const flower=document.querySelector('#flower');
+    if(!flower)return null;
+    let card=flower.querySelector('.scene-coins');
+    if(!card){
+      if(shownCoins===null)shownCoins=coinValue();
+      card=document.createElement('div');
+      card.className='scene-coins';
+      card.setAttribute('aria-label','目前金幣');
+      card.innerHTML='<span>金幣</span><strong></strong>';
+      flower.appendChild(card);
+    }
+    const number=card.querySelector('strong'),text=shownCoins.toLocaleString();
+    if(number.textContent!==text)number.textContent=text;
+    return card;
+  };
+  const rollCoins=()=>{
+    const target=coinValue(),start=shownCoins===null?target:shownCoins,card=showCoins();
+    if(target<=start){shownCoins=target;showCoins();return;}
+    cancelAnimationFrame(rollingFrame);
+    const began=performance.now(),duration=1250;
+    card.classList.add('rolling');
+    const step=now=>{
+      const progress=Math.min(1,(now-began)/duration),ease=1-Math.pow(1-progress,3);
+      shownCoins=Math.round(start+(target-start)*ease);
+      showCoins();
+      if(progress<1)rollingFrame=requestAnimationFrame(step);
+      else{shownCoins=target;showCoins()?.classList.remove('rolling');}
+    };
+    rollingFrame=requestAnimationFrame(step);
+  };
+  const titleObserver=new MutationObserver(nightTitle);
+  const title=document.querySelector('#level');
+  if(title)titleObserver.observe(title,{childList:true,characterData:true,subtree:true});
+  const flower=document.querySelector('#flower');
+  if(flower)new MutationObserver(records=>{
+    showCoins();
+    if(records.some(record=>[...record.addedNodes].some(node=>node.nodeType===1&&(node.classList?.contains('flying-gold')||node.querySelector?.('.flying-gold')))))rollCoins();
+  }).observe(flower,{childList:true,subtree:true});
+  const wallet=document.querySelector('#coins');
+  if(wallet)new MutationObserver(()=>{
+    if(shownCoins!==null&&coinValue()<shownCoins){shownCoins=coinValue();showCoins();}
+  }).observe(wallet,{childList:true,characterData:true,subtree:true});
+  nightTitle();showCoins();
+})();
 </script>
 </html>
