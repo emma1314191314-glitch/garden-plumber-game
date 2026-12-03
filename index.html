@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#122b2b">
+<meta name="application-name" content="Garden Plumber｜花園水管師">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Garden Plumber">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/pwa-icon-192.png">
+<title>花園水管師｜水路謎題</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&display=swap');
+:root{color-scheme:dark;--ink:#dfe8db;--muted:#9cae9f;--gold:#d6b97c;--water:#83d6bd}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 0,#244642 0,transparent 55%),#102624;color:var(--ink);font:15px system-ui,sans-serif;min-height:100vh}button,select{font:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:4px}button:disabled{opacity:.45;cursor:default}header{max-width:1240px;margin:auto;padding:25px 32px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff14}.brand{display:flex;gap:12px;align-items:center;letter-spacing:3px;font-weight:600}.mark{width:33px;height:33px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:22px}.sub{font-size:12px;letter-spacing:2px;color:var(--muted)}main{max-width:1160px;margin:38px auto;padding:0 28px;display:grid;grid-template-columns:.8fr 1.2fr;gap:65px;align-items:center}.eyebrow{color:var(--gold);letter-spacing:4px;font-size:12px}h1{font-family:'Noto Serif TC',serif;font-size:53px;line-height:1.35;font-weight:500;letter-spacing:5px;margin:18px 0}h1 em{font-style:normal;color:var(--gold)}.intro{line-height:1.9;color:var(--muted);max-width:330px}.rules{display:grid;gap:16px;margin:30px 0}.rule{display:flex;gap:13px;align-items:flex-start;color:#b6c5b8;font-size:14px;line-height:1.7}.num{color:var(--gold);font-size:12px;border:1px solid #d6b97c44;border-radius:50%;width:25px;height:25px;flex-shrink:0;text-align:center}.select{margin-top:20px;width:100%;max-width:330px;display:flex;border:1px solid #ffffff25;border-radius:10px;overflow:hidden}.select button{flex:1;border:0;border-right:1px solid #ffffff18;background:transparent;color:var(--muted);padding:12px 4px}.select button.active{background:#d6b97c;color:#18302a}.note{font-size:12px;line-height:1.8;color:#82988c;margin-top:18px}.game{background:#17332f;border:1px solid #53705c66;padding:24px;border-radius:22px;box-shadow:0 26px 70px #0003}.top{display:flex;align-items:center;justify-content:space-between}.kicker{color:var(--gold);font-size:11px;letter-spacing:2px}.level{font-size:19px;margin-top:5px;letter-spacing:1px}.counts{text-align:right;font-size:12px;color:var(--muted)}.counts strong{color:var(--ink);font-size:25px;font-weight:500;padding-right:5px}.waypoints{display:flex;gap:7px;margin:18px 0}.waypoints span{flex:1;text-align:center;padding:8px 3px;border:1px solid #ffffff15;border-radius:7px;font-size:12px;color:#7d9787}.waypoints span.on{background:#83d6bd15;color:var(--water);border-color:#83d6bd77}.board{padding:0 5px}.source,.destination{width:calc((100% - (var(--n) - 1)*6px)/var(--n));text-align:center;font-size:12px;color:var(--water);line-height:1.6}.source{padding-bottom:8px}.destination{margin-left:auto;padding-top:8px;color:var(--gold)}.grid{display:grid;gap:6px}.tile{aspect-ratio:1;border:1px solid #526a5644;border-radius:11px;padding:0;background:#213d33;position:relative;box-shadow:0 3px 0 #0b211d;touch-action:manipulation;transition:background .2s}.tile:hover{background:#2c4b3c}.tile:active{transform:translateY(2px)}.tile.wet{background:#294e40;border-color:#83d6bd55}.tile svg{display:block;width:100%;height:100%;position:relative}.node{position:absolute;z-index:2;inset:0;display:grid;place-items:center;pointer-events:none}.node b{border:1px solid #d6b97c;border-radius:50%;background:#1b352c;color:#e4cb96;width:26px;height:26px;display:grid;place-items:center;font:600 12px system-ui}.wet .node b{background:#a4dcc0;border-color:#a4dcc0;color:#173c2e}.tile.hint{outline:2px solid var(--gold);outline-offset:1px}.message{min-height:53px;padding:17px 0 10px;font-size:13px;text-align:center;color:#c1d2c2;line-height:1.7}.tools{display:flex;gap:8px}.tools button{background:#ffffff06;color:#bacbbd;border:1px solid #ffffff20;padding:11px 5px;border-radius:8px;flex:1;font-size:13px}.tools button.next{background:var(--gold);color:#1a3026;border-color:var(--gold);flex:1.3}.bottom{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#849b8a;margin-top:16px}.won{border-color:#d6b97c}.foot{text-align:center;color:#728a7d;font-size:11px;padding:10px 20px 25px;letter-spacing:1px}.grid button:focus-visible{z-index:3}.moon{display:inline-block;width:12px;height:12px;border-radius:50%;box-shadow:-3px 2px 0 1px var(--gold);margin-right:8px}@media(max-width:850px){main{gap:28px;grid-template-columns:1fr;max-width:600px;margin:25px auto}h1{font-size:36px;margin:12px 0}h1 br{display:none}.intro{max-width:none}.rules{gap:9px;margin:20px 0}.select{max-width:none}.game{padding:18px}.sub{display:none}header{padding:18px 24px}.note{margin-bottom:0}.node b{width:22px;height:22px;font-size:11px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.cultivation{display:flex;gap:14px;align-items:center;background:#ffffff06;border:1px solid #d6b97c33;border-radius:14px;padding:14px;margin-top:22px}.cultivation #specimen{width:92px;flex-shrink:0}.cultivation p{font-size:12px;margin:8px 0}.cultivation small{color:var(--gold);font-size:11px}.cultivation button,.jump button,#closeGallery{background:#29483b;border:1px solid #d6b97c55;color:var(--gold);border-radius:6px;padding:7px 10px;margin-top:8px}.cultivation progress{width:100%;accent-color:#b9d5a0;height:7px}.jump{margin-top:15px;font-size:13px}.jump input{width:78px;background:#213d33;border:1px solid #66816d;border-radius:5px;color:white;padding:7px}.destination #flower{display:block;width:65px;max-width:100%;margin:auto}.destination svg{width:100%;display:block}dialog{background:#17332f;border:1px solid #d6b97c77;border-radius:18px;color:var(--ink);max-width:900px;width:90vw;max-height:85vh;padding:24px}dialog::backdrop{background:#071b17dd}.gallery-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.gallery-head h2{font-size:18px}#catalogue{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:14px}.spec{text-align:center;background:#ffffff06;border-radius:10px;padding:8px}.spec svg{width:100%;height:130px}.spec span,.spec small{display:block;font-size:11px}.spec small{margin-top:5px;color:var(--muted)}.spec.locked{opacity:.35;filter:grayscale(1)}@media(max-width:400px){.cultivation{padding:10px}.cultivation #specimen{width:65px}}
+#specimen,#flower{position:relative;overflow:visible}#specimen>svg,#flower>svg{transform-origin:50% 90%}.watered>svg{animation:plant-grow 2s ease-in-out}.water-burst{position:absolute;inset:0;pointer-events:none}.water-burst i{position:absolute;left:45%;top:28%;font-style:normal;color:#ffe5a4;opacity:0;animation:water-spark 1.8s ease-out both}.water-burst i:nth-child(1){--dx:-25px;--dy:18px;animation-delay:0s}.water-burst i:nth-child(2){--dx:34px;--dy:-34px;animation-delay:.2s}.water-burst i:nth-child(3){--dx:-35px;--dy:-26px;animation-delay:.35s}.water-burst i:nth-child(4){--dx:22px;--dy:-50px;animation-delay:.5s}.water-burst i:nth-child(5){--dx:26px;--dy:24px;animation-delay:.1s}.growth-notice{color:#e6d09d;min-height:36px;line-height:1.7;font-size:13px;opacity:0;transition:opacity .3s;margin:10px 0 0}.growth-notice.visible{opacity:1}@keyframes plant-grow{0%{transform:scale(.9);filter:brightness(1)}40%{transform:scale(1.18);filter:brightness(1.3)}70%{transform:scale(1.08) rotate(-2deg)}100%{transform:scale(1);filter:brightness(1)}}@keyframes water-spark{0%{opacity:0;transform:translate(0,-15px) scale(.5)}25%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.15)}}@media(prefers-reduced-motion:reduce){.watered>svg,.water-burst i{animation:none}.growth-notice{transition:none}}
+.wallet-card{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 10px;background:#d6b97c0b;border:1px solid #d6b97c44;padding:10px;border-radius:9px;margin:10px 0}.wallet-card>span{font-size:12px;color:#c9b98d}.wallet-card strong{font-size:19px;color:#efd49c}.wallet-card button{grid-column:2;grid-row:2;margin:0;padding:5px}.wallet-card small{grid-column:1;grid-row:2}#walletLedger{list-style:none;padding:0}#walletLedger li{display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid #ffffff18;padding:12px 0;font-size:13px}#walletLedger b{white-space:nowrap;color:#e6cb8c}.bloom-glitter{animation:bloom-glimmer 1.7s ease-in-out infinite}@keyframes bloom-glimmer{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.bloom-glitter{animation:none}}.cultivation{display:grid;grid-template-columns:180px minmax(0,1fr);gap:16px;align-items:center}.cultivation #specimen{width:180px;min-width:0;position:relative}.painted-plant{display:block;width:100%;height:auto;overflow:hidden}.cultivation #specimen .painted-plant{filter:drop-shadow(0 4px 5px #071c1555)}.destination #flower{width:95px;max-width:none;position:relative;left:50%;transform:translateX(-50%)}.growth-guide{margin-top:18px;padding:12px;border:1px solid #d6b97c44;border-radius:12px;background:#ffffff04;font-size:12px}.growth-guide summary{cursor:pointer;color:#ddc58f}.growth-guide #growthGuideArt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.growth-example{text-align:center;border:1px solid #ffffff15;border-radius:8px;background:#15362b55;padding:5px}.growth-example.selected{border-color:#e2c488;background:#d6b97c14}.growth-example span{display:block;font-size:11px;line-height:1.6}.growth-example svg{width:100%;height:auto}.spec svg{height:auto;width:100%;aspect-ratio:1.095}.stage-guide-title{color:#ead5a3}@media(max-width:850px){.cultivation{grid-template-columns:145px minmax(0,1fr)}.cultivation #specimen{width:145px}}@media(max-width:390px){.cultivation{grid-template-columns:105px minmax(0,1fr);gap:8px;padding:12px}.cultivation #specimen{width:105px}.wallet-card{padding:8px;gap:4px}.wallet-card strong{font-size:16px}.destination #flower{width:65px}.growth-example span{font-size:10px}}
+/* Macaron green palette */
+:root{color-scheme:light;--ink:#294f3c;--muted:#5e7861;--gold:#806233;--water:#367f70}body{background:#cce6d5;color:var(--ink)}header{border-bottom-color:#8fad9766}.brand{color:#36543e}.mark{color:#806233}.sub{color:#5c7663}h1{color:#2d513e}h1 em{color:#647f43}.intro,.rule{color:#526e58}.num{color:#697b45;border-color:#8fa57a}.game{background:#edf4e6;border-color:#a5ba95;box-shadow:0 18px 50px #456b4217}.kicker,.level{color:#436449}.counts,.counts strong{color:#3a6049}.cultivation{background:#e6f0de;border-color:#a6ba94}.cultivation small{color:#75613a}#species{color:#385c40}#growth{color:#577158}.wallet-card{background:#f5f0d8;border-color:#bdb281}.wallet-card>span,.wallet-card strong{color:#745e30}.cultivation button,.jump button,#closeGallery,#walletClose{background:#d8e7cc;color:#3c5b3b;border-color:#a2b28d}.jump{color:#3e6148}.jump input{background:#f1f6e9;color:#33553f;border-color:#9bb18c}.note{color:#59765e}.growth-guide{background:#e5efdd;border-color:#a2b794}.growth-guide summary{color:#557345}.growth-example{background:#f0f5e7;border-color:#b9c9aa}.growth-example.selected{border-color:#829b65;background:#d7e7c9}.growth-notice{color:#755f37}.tile{background:#d4e1c5;border-color:#bacba6;box-shadow:0 3px 0 #a8bc96}.tile:hover{background:#e4edd9}.tile.wet{background:#c2dfcc;border-color:#80b39b}.waypoints span{color:#658167;background:#e0ebd5;border-color:#b5c7a5}.waypoints span.on{background:#c1ddc4;color:#326447;border-color:#84ad8d}.source{color:#367f70}.destination{color:#6e7b43}.message{color:#42634a}.tools button{background:#dce8d0;color:#436344;border-color:#abc09a}.tools button.next{background:#849e68;color:white;border-color:#849e68}.bottom,.foot{color:#607b64}dialog{background:#edf4e5;border-color:#a1b88e;color:#35563e}.spec{background:#e0ebd4}.spec small{color:#638065}#walletLedger li{border-color:#b3c5a0}#walletLedger b{color:#796331}
+.garden-bug{position:absolute;width:70px;max-width:48%;left:57%;bottom:11%;z-index:2;pointer-events:none;transform-origin:center}.garden-bug svg{width:100%;height:auto;display:block}.garden-bug.defeated{animation:bug-tumble 1s ease-in .65s both}.pest-level .source{color:#ad5126}.pest-level .water-burst i{color:#c76d27}.pest-level .water-burst i:first-child{filter:sepia(1) saturate(3)}@keyframes bug-tumble{0%{transform:translate(0,0) rotate(0);opacity:1}40%{transform:translate(3px,-10px) rotate(110deg);opacity:1}80%{transform:translate(8px,28px) rotate(180deg);opacity:1}100%{transform:translate(12px,40px) rotate(180deg);opacity:0}}@media(prefers-reduced-motion:reduce){.garden-bug.defeated{animation:none;transform:rotate(180deg);opacity:.2}}
+.game,.cultivation{overflow:hidden}
+.painted-plant{filter:saturate(1.32)}.painted-plant .plant-sprite{filter:saturate(1.4) contrast(1.04)!important}.destination #flower{width:110px}.watering-sequence .landing-drop{left:47%;top:5%;color:#79c9d8;opacity:0;animation:landing-water .72s ease-in both!important}.watering-sequence .growth-spark{left:48%;top:46%;opacity:0;color:#d7a82d;animation:petal-light 1.5s ease-out .65s both!important}.watering-sequence .growth-spark:nth-child(2){--gx:-42px;--gy:-44px}.watering-sequence .growth-spark:nth-child(3){--gx:43px;--gy:-38px}.watering-sequence .growth-spark:nth-child(4){--gx:-25px;--gy:25px}.watering-sequence .growth-spark:nth-child(5){--gx:30px;--gy:20px}.watered>.painted-plant{animation:evolve-plant 1.7s ease-out both}@keyframes landing-water{0%{opacity:0;transform:translateY(-24px) scale(.65)}20%{opacity:1}90%{opacity:1}100%{opacity:0;transform:translateY(var(--water-fall,68px)) scale(1.1)}}@keyframes petal-light{0%{opacity:0;transform:translate(0,0) scale(.3)}20%{opacity:1}100%{opacity:0;transform:translate(var(--gx),var(--gy)) scale(1.1)}}@keyframes evolve-plant{0%{opacity:.4;transform:scale(.83);filter:saturate(1.4) brightness(1.15)}40%{opacity:1;transform:scale(1.08);filter:saturate(1.5) brightness(1.15)}100%{opacity:1;transform:scale(1);filter:saturate(1.32)}}@media(max-width:390px){.destination #flower{width:75px}}@media(prefers-reduced-motion:reduce){.watering-sequence{display:none}.watered>.painted-plant{animation:none}}
+.life-strip{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 0 17px;margin-bottom:17px;border-bottom:1px solid #b4c5a0}.life-strip>div{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.life-strip b{font-size:13px;color:#435e3e}#lifeHearts{display:inline-flex;gap:4px;font-size:20px;line-height:1}#lifeHearts .alive{color:#b55a68}#lifeHearts .empty{color:#bac8b5}.life-strip button,.life-actions button,#closeLives{border:1px solid #a5b68c;background:#dce8d0;color:#335335;font:inherit;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:13px}.life-actions{display:grid;gap:10px}.life-actions button{padding:13px;font-size:16px}.life-actions button:disabled{opacity:.55;cursor:not-allowed}.life-note{font-size:12px;color:#65775d;line-height:1.8}#lifeSummary,#lifeCountdown{line-height:1.8}#lifeDialogCount{color:#a2505f}#lifeCoins{color:#756037}@media(max-width:390px){.life-strip{align-items:flex-start}.life-strip>div{gap:6px}#lifeHearts{font-size:19px;gap:3px}.life-strip button{font-size:12px;padding:7px}}
+.plant-purse{position:absolute;z-index:3;left:-7px;bottom:1%;width:70px;pointer-events:none;filter:drop-shadow(0 3px 3px #5f58362a)}.plant-purse>svg{display:block;width:100%;height:auto;overflow:visible;transform-origin:50% 95%}#specimen{position:relative}.destination #flower .plant-purse{width:57px;left:-56px;bottom:0}.purse-coin-stream{position:absolute;left:48%;top:16%;width:1px;height:1px}.flying-gold{position:absolute;width:15px;height:17px;border-radius:50%;display:grid;place-items:center;font:normal 10px/1 system-ui;color:#fff1a2;background:radial-gradient(circle at 30% 25%,#fff7ae,#ffdb55 43%,#d69b1f 75%);border:2px solid #c68b20;box-shadow:inset 0 0 0 1px #ffe99b,0 0 8px #ffdf6d88;opacity:0;animation:gold-into-purse .85s cubic-bezier(.4,.1,.8,.6) var(--coin-delay) both}.purse-spark{position:absolute;left:-5px;top:-12px;color:#b98415;font-size:32px;opacity:0;animation:purse-shine 1.6s .5s ease-out both}.collecting>svg{animation:purse-happy 1.2s .6s ease-in-out both}.coin-sound-button{margin-left:6px;border:1px solid #a5b68c;background:#dce8d0;color:#335335;font:inherit;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:12px}.life-controls{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}.life-controls .coin-sound-button{margin:0}@keyframes gold-into-purse{0%{opacity:0;transform:translate(var(--coin-x),-110px) rotate(var(--coin-spin)) scale(.9)}15%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translate(-7px,7px) rotate(calc(var(--coin-spin) + 360deg)) scale(.45)}}@keyframes purse-happy{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(-7deg) scale(1.06)}50%{transform:rotate(5deg) scale(1.1)}75%{transform:rotate(-3deg) scale(1.03)}}@keyframes purse-shine{0%{opacity:0;transform:scale(.3)}35%{opacity:1;transform:scale(1.1)}100%{opacity:0;transform:scale(1.4)}}@media(max-width:390px){.plant-purse{width:49px;left:-8px;bottom:1%}.destination #flower .plant-purse{width:44px;left:-41px}.life-controls{max-width:99px}.life-controls button{width:100%}.flying-gold{width:12px;height:14px;font-size:8px}}@media(prefers-reduced-motion:reduce){.flying-gold,.collecting>svg,.purse-spark{animation:none}.collecting .purse-spark{opacity:1}}
+.lush-flower-image{filter:saturate(1.05) contrast(1.03)}.lush-plant{filter:none}.plant-purse{left:-12px;width:66px}.destination{position:relative;--flower-size:clamp(160px,22vw,280px)}.destination #flower{width:var(--flower-size);left:100%;transform:translateX(-100%);margin:0;max-width:none}.destination #flower .plant-purse{left:-70px;width:57px;bottom:1%}.destination:before{content:'';position:absolute;right:50%;top:6px;width:calc((var(--flower-size) - 100%)/2);height:23px;border-right:2px solid #86b6a6;border-bottom:2px solid #86b6a6;border-radius:0 0 20px 0;opacity:.6;pointer-events:none}.destination:after{content:'↓';position:absolute;left:calc(100% - var(--flower-size)/2);top:16px;color:#548f7d;font-size:16px;transform:translateX(-50%);pointer-events:none}.destination>br{display:none}.pest-level .destination:before{border-color:#cd965a}.pest-level .destination:after{color:#ad652c}@media(max-width:390px){.plant-purse{left:-11px;width:47px}.destination #flower .plant-purse{left:-45px;width:44px}.destination{--flower-size:160px}}
+.destination{width:100%;position:relative;text-align:right;padding-top:30px}.destination:before,.destination:after{display:none;content:none}.destination .outlet-marker{position:absolute;top:4px;right:calc((100% - (var(--n) - 1)*6px)/var(--n)/2 - 6px);font-size:18px;color:#548f7d}.destination #flower{width:60%;left:auto;right:0;transform:none;margin:0 0 0 auto;position:relative;max-width:none}.garden-scene{display:block;width:100%;height:auto}.garden-scene .lush-flower-image{filter:saturate(1.05) contrast(1.03)}.plant-purse{width:88px;height:74px;left:calc(44.444% - 88px);bottom:0}.plant-purse>svg{width:100%;height:100%;display:block}.destination #flower .plant-purse{width:76px;height:64px;left:calc(44.444% - 76px);bottom:0}.cultivation #specimen{overflow:visible}.pest-level .outlet-marker{color:#ad652c}.garden-scene .meadow-details{opacity:.96}@media(max-width:390px){.plant-purse{width:63px;height:53px;left:-8px;bottom:0}.destination #flower .plant-purse{width:59px;height:49px;left:calc(44.444% - 59px);bottom:0}}
+.destination #flower{width:100%;left:auto;transform:none;margin-left:0}.destination #flower .plant-purse{left:22%;bottom:0}.cultivation #specimen .plant-purse{left:-12px}.destination .garden-plant{transform:translate(240px,146px) scale(.6,.6);transform-origin:0 0}.destination .bloom-glitter{transform:translate(240px,146px) scale(.6,.6)}@media(max-width:390px){.destination #flower .plant-purse{left:18%;bottom:0}}
+.destination .garden-plant,.destination .bloom-glitter{transform:none;transform-origin:initial}.garden-scene{filter:saturate(1.05)}.garden-scene .lush-flower-image{filter:saturate(1.02) contrast(1.01)}.root-contact-shadow,.root-foreground{pointer-events:none}.purse-dollar{font-weight:700}
+.destination .outlet-marker{right:auto;left:calc((100% - (var(--n) - 1)*6px)/var(--n)*1.5 + 6px - 6px)}.outlet-route{display:block;width:100%;height:58px;overflow:visible}.destination{padding-top:0}.destination #flower{margin-top:0}.destination .outlet-marker{display:none}.pest-level .outlet-route path{stroke:#bb7850}
+.tile.outlet-tile{border-bottom:3px solid #5c9b83;box-shadow:0 3px 0 #497b64}.tile.outlet-tile:after{content:"↓";position:absolute;bottom:0;right:3px;font-size:12px;line-height:1;color:#214e3b;pointer-events:none}
+.watering-sequence .landing-drop,.watering-sequence .growth-spark{left:68%}
+.garden-bug{left:68%;bottom:26%;width:78px;max-width:40%}.garden-bug.defeated{animation:bug-fall-belly 1.15s ease-in .65s both}@keyframes bug-fall-belly{0%{transform:translate(0,0) rotate(0);opacity:1}35%{transform:translate(5px,-8px) rotate(85deg);opacity:1}80%{transform:translate(8px,var(--bug-fall,60px)) rotate(180deg);opacity:1}100%{transform:translate(8px,var(--bug-fall,60px)) rotate(180deg);opacity:1}}@media(prefers-reduced-motion:reduce){.garden-bug.defeated{animation:none;transform:translateY(var(--bug-fall,45px)) rotate(180deg);opacity:1}}
+.fertilizer-day .source{color:#7a6c29}.fertilizer-day:not(.pest-level) .tile.wet,.fertilizer-pouring .tile.wet{background:#e0dfb8;border-color:#a9a465}.fertilizer-pouring .tile.wet path:last-of-type{stroke:#b2a258}.fertilizer-pouring .tile.wet circle{fill:#b2a258}.fertilizer-effect .landing-drop{filter:sepia(1) saturate(2)}.fertilizer-glow>.painted-plant{animation:fertilizer-three 0.8s ease-in-out 1!important;transform-origin:50% 90%}.flower-complete>.painted-plant{animation:fertilizer-three 0.8s ease-in-out 3!important;transform-origin:50% 90%}@keyframes fertilizer-three{0%,100%{filter:saturate(1.05) brightness(1);transform:scale(1)}50%{filter:saturate(1.5) brightness(1.6) drop-shadow(0 0 12px #ffe19a);transform:scale(1.035)}}@media(prefers-reduced-motion:reduce){.fertilizer-glow>.painted-plant,.flower-complete>.painted-plant{animation:none!important;outline:2px solid #c9b365;border-radius:10px}}
+</style>
+<header>
+<div class="brand">花園水管師</div>
+<span class="sub">一段水路，一場靜心的推理</span>
+</header>
+<main>
+<section>
+<h1>讓每一滴水，<br>走過<em>正確的路。</em>
+</h1>
+<p class="intro">轉動石板上的水道，引導月泉經過三座泉眼，最後抵達花朵。看似相連，未必是答案。</p>
+<div class="rules">
+<div class="rule">
+<span class="num">一</span>
+<span>點一下旋轉 90°；左上格從上方進水。</span>
+</div>
+<div class="rule">
+<span class="num">二</span>
+<span>水流須依序經過 <b>① → ② → ③</b>，少一個也不算完成。</span>
+</div>
+<div class="rule">
+<span class="num">三</span>
+<span>從最底排右起第二格向下澆花。想在限定步數內過關，還得精打細算。</span>
+</div>
+</div>
+<div class="cultivation">
+<div id="specimen">
+</div>
+<div>
+<b id="species">
+</b>
+<p id="growth">
+</p>
+<progress id="growthbar" max="9" value="0">
+</progress>
+<div class="wallet-card">
+<span>▣ 遊戲錢包</span>
+<strong id="coins">0 金幣</strong>
+<button id="walletOpen">查看收入</button>
+<small>遊戲金幣</small>
+</div>
+<small id="reward">
+</small>
+<br>
+<button id="collection">花譜 1 / 11</button>
+</div>
+</div>
+<details class="growth-guide">
+<summary>查看種子到盛開的九個階段</summary>
+<div id="growthGuideArt">
+</div>
+</details>
+<p id="growthNotice" class="growth-notice" role="status" aria-live="polite">
+</p>
+<div class="jump">
+<label for="jump">前往關卡</label> <input id="jump" type="number" min="1" max="99" value="1">
+<button id="go">前往</button>
+</div>
+<p class="note">每種花共九個成長階段。首次啟動贈送 1,000 金幣。第 k 種花每關給 k×100 金幣，第 5 關除蟲、第 8 關施肥各另加 50；除蟲也計入培育進度，重玩不重複領獎。<br>沒有倒數，只有好奇心。<br>
+</p>
+</section>
+<section class="game" id="game" style="--n:5">
+<div class="life-strip">
+<div>
+<span id="lifeHearts">
+</span> <b id="lifeCount">5 / 5 命</b>
+</div>
+<div class="life-controls">
+<button id="openLives">補充生命</button>
+<button id="coinSound" class="coin-sound-button" aria-pressed="true" title="切換金幣音效">音效：開</button>
+</div>
+</div>
+<div class="top">
+<div>
+<div class="kicker">花園水管師</div>
+<div class="level" id="level">第 01 夜</div>
+</div>
+<div class="counts">
+<strong id="moves">0</strong>步<br>
+<span id="target">
+</span>
+</div>
+</div>
+<div class="waypoints" id="waypoints">
+<span>① 第一泉眼</span>
+<span>② 第二泉眼</span>
+<span>③ 第三泉眼</span>
+</div>
+<div class="board">
+<div class="source">月泉<br>↓</div>
+<div id="grid" class="grid" aria-label="水路棋盤">
+<p style="grid-column:1/-1;line-height:1.8">請下載後使用瀏覽器開啟 HTML 檔案。雲端硬碟的檔案預覽無法執行此遊戲。</p>
+</div>
+<div class="destination">
+<svg class="outlet-route" viewBox="0 0 600 58" preserveAspectRatio="none" aria-label="底排右起第二格出水，水流送到花床">
+<path id="outletRoute" d="M150 0V14Q150 25 165 25H400Q420 25 420 42V53" fill="none" stroke="#86b6a6" stroke-width="2" stroke-linecap="round"/>
+<path d="M413 46L420 54L427 46" stroke="#639a85" stroke-width="2" fill="none"/>
+</svg>
+<span id="flower">❀</span>
+</div>
+</div>
+<div class="message" id="status" role="status" aria-live="polite">
+</div>
+<div class="tools">
+<button id="undo">↶ 復原</button>
+<button id="reset">重來</button>
+<button id="hint">提示</button>
+<button id="next" class="next">下一夜 →</button>
+</div>
+<div class="bottom">
+<span id="best">
+</span>
+<span id="hintCount">提示不扣步，影響星等</span>
+</div>
+</section>
+</main>
+<div class="foot">月光花園 · 慢慢想，總會找到路</div>
+<dialog id="livesDialog">
+<div class="gallery-head">
+<h2>生命補給站</h2>
+<button id="closeLives">關閉</button>
+</div>
+<p id="lifeSummary">
+</p>
+<h3 id="lifeDialogCount">
+</h3>
+<p id="lifeCountdown">
+</p>
+<p id="lifeCoins">
+</p>
+<div class="life-actions">
+<button id="buyLife">30 金幣 · 補一命</button>
+<button id="retryLife">繼續遊戲／重試</button>
+</div>
+<p class="life-note">生命歸零後起算 24 小時補滿五命。補命不重設恢復倒數，重複通關不重複給金幣。生命與倒數目前儲存在此裝置的瀏覽器。</p>
+</dialog>
+<dialog id="wallet">
+<div class="gallery-head">
+<h2>我的錢包</h2>
+<button id="walletClose">關閉</button>
+</div>
+<h3 id="walletBalance">
+</h3>
+<p>首次啟動贈送1,000金幣，僅計一次。第 k 種花每關首次完成給 k×100 金幣，該花第5關除蟲、第8關施肥各再加50。每關只領一次；補命支出會從餘額扣除。</p>
+<ul id="walletLedger">
+</ul>
+</dialog>
+<dialog id="gallery">
+<div class="gallery-head">
+<h2>月光花譜 · 11 種花型</h2>
+<button id="closeGallery">關閉</button>
+</div>
+<p>每九次首次通關完成一輪培育。花瓣數、層次、輪廓與色彩各不相同。</p>
+<div id="catalogue">
+</div>
+</dialog>
+<script src="game.js">
+</script>
+<script src="i18n.js">
+</script>
+<script src="pwa.js">
+</script>
+</html>
